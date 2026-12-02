@@ -13,6 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class CourseController extends AbstractController
 {
+    //récupérer tous les cours ou en fonction de sa catégorie
     #[Route('/courses', name: 'app_courses')]
     #[Route('/courses/categorie/{slug}', name: 'app_course_category')]
     public function courses(
@@ -43,6 +44,7 @@ final class CourseController extends AbstractController
             'currentCategory' => $currentCategory,
         ]);
     }
+    //profile d'un cours avec ses commentaires et le formulaire du commentaire
     #[Route('/courses/{slug}', name: 'app_course')]
     public function course(
         CourseRepository $courseRepository,

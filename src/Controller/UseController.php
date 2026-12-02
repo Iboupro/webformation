@@ -15,6 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 //Modification de compte
 final class UseController extends AbstractController
 {
+    //modifier le user
     #[Route('/edit/compte/{id}', name: 'app_use_edit_compte')]
     public function index(User $user,Request $request,EntityManagerInterface $manager): Response
     {

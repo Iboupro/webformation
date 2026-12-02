@@ -13,6 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ContactController extends AbstractController
 {
+    //contacter avec un mail
     #[Route('/contact', name: 'app_contact')]
     public function index(MailerInterface $mailer,Request $request): Response
     {
