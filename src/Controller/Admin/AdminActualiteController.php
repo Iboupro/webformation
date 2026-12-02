@@ -26,7 +26,7 @@ class AdminActualiteController extends AbstractController
 
         return $this->render('admin/actualite/actualites.html.twig', ['pagination' => $pagination]);
     }
-
+//Ajouter ou modifier une actualite.
     #[Route('/new', name: 'admin_news_new')]
     #[Route('/edit/{id}', name: 'admin_news_edit', requirements: ['id' => '\d+'])]
     public function form(Request $request, EntityManagerInterface $em, SluggerInterface $slugger, ?Actualite $news = null): Response
@@ -55,7 +55,7 @@ class AdminActualiteController extends AbstractController
 
         return $this->render('admin/actualite/form.html.twig', ['news' => $news, 'form' => $form]);
     }
-
+//    Suprimer une actualite
     #[Route('/{id}/delete', name: 'admin_news_delete', requirements: ['id' => '\d+'])]
     public function delete(Request $request, Actualite $news, EntityManagerInterface $em): Response
     {

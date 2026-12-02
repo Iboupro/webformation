@@ -9,9 +9,9 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
-
 #[ORM\Entity(repositoryClass: CourseRepository::class)]
 #[Vich\Uploadable]
+
 class Course
 {
     #[ORM\Id]

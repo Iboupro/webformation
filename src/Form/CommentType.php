@@ -22,7 +22,7 @@ class CommentType extends AbstractType
             ])
             ->add('evaluation',choiceType::class,[
                 'label' => 'Evaluation',
-                'choices' => [1,2,3,4,5],
+                'choices' => [1,2,3,4,5,6],
             ])
 
         ;

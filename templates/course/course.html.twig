@@ -64,27 +64,60 @@
             {% endif %}
         </div>
 
-        ---------- Étape 5 (à activer plus tard) ----------
+
         <input type="radio" name="course_tabs" role="tab" class="tab" aria-label="Commentaires" />
+
         <div role="tabpanel" class="tab-content bg-base-100 border-base-300 rounded-box p-6">
-            ... liste des commentaires + note globale en étoiles ...
-        </div>
-        {% if app.user %}
-        <input type="radio" name="course_tabs" role="tab" class="tab" aria-label="Postez un commentaire" />
-        <div role="tabpanel" class="tab-content bg-base-100 border-base-300 rounded-box p-6">
-            <div class="max-w-4xl mx-auto bg-grey-200 flex-wrap justify-items-center m-5 p-5">
-                <div class="w-[50%] register">
-                    {{ form_errors(form) }}
-                    {{ form_start(form) }}
-                    {{ form_widget(form) }}
-                    <button type="submit" class="btn btn-primary mt-4 w-[20rem]">Commenter</button>
-                    {{ form_end(form) }}
+
+            <h2 class="text-xl font-semibold mb-4">Commentaires</h2>
+
+            {% for comment in comments %}
+
+                <div class="card bg-base-200 p-4 mb-4">
+
+                    <p class="font-semibold">
+                        {{ comment.userId.firstName}}
+                        {{ comment.userId.lastName }}
+
+                    </p>
+
+                    <p>{{ comment.content }}</p>
+
+                    <small>
+                        {{ comment.createdAt|date('d/m/Y') }}
+                    </small>
+
                 </div>
 
-            </div>
-        </div>
+            {% else %}
 
-{% endif %}
+                <p>Aucun commentaire pour cette formation.</p>
+
+            {% endfor %}
+
+        </div>
+        {% if app.user %}
+
+            <input type="radio" name="course_tabs" role="tab" class="tab" aria-label="Postez un commentaire" />
+
+            <div role="tabpanel" class="tab-content bg-base-100 border-base-300 rounded-box p-6">
+
+                {{ form_start(form, {
+                    action: path('app_commentaire_form', {id: course.id}),
+                    method: 'POST'
+                }) }}
+
+                {{ form_widget(form) }}
+
+                <button type="submit" class="btn btn-primary mt-4">
+                    Commenter
+                </button>
+
+                {{ form_end(form) }}
+
+            </div>
+
+        {% endif %}
     </div>
 
     <div class="mt-8">

@@ -29,7 +29,7 @@ class AdminUserController extends AbstractController
 
         return $this->render('admin/user/users.html.twig', ['pagination' => $pagination]);
     }
-
+   //Ajouter un user avec son role
     #[Route('/new', name: 'admin_user_new')]
     public function new(Request $request, EntityManagerInterface $em, UserPasswordHasherInterface $hasher): Response
     {
@@ -56,7 +56,7 @@ class AdminUserController extends AbstractController
         return $this->render('admin/user/form.html.twig', ['form' => $form]);
     }
 
-    /** Promouvoir un utilisateur au rôle administrateur. */
+    // Promouvoir un utilisateur au rôle administrateur.
     #[Route('/{id}/promote', name: 'admin_user_promote', requirements: ['id' => '\d+'])]
     public function promote(Request $request, User $user, EntityManagerInterface $em): Response
     {
@@ -69,8 +69,8 @@ class AdminUserController extends AbstractController
         return $this->redirectToRoute('admin_user_index');
     }
 
-    /** Afficher | masquer (désactiver) un utilisateur. */
-    #[Route('/{id}/toggle', name: 'admin_user_toggle', requirements: ['id' => '\d+'], methods: ['POST'])]
+    // Afficher | masquer (désactiver) un utilisateur.
+    #[Route('/{id}/toggle', name: 'admin_user_toggle', requirements: ['id' => '\d+'])]
     public function toggle(Request $request, User $user, EntityManagerInterface $em): Response
     {
         if ($user === $this->getUser()) {

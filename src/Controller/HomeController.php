@@ -14,7 +14,7 @@ final class HomeController extends AbstractController
     public function index(CourseRepository $courseRepository,ActualiteRepository $actualiteRepository): Response
     {
         $courses = $courseRepository->findBy(
-            [],
+            ['isPublished' => true],
             ['createdAt' => 'DESC'],
             4
         );

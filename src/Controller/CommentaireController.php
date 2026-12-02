@@ -11,44 +11,59 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-#[Route('course')]
+#[Route('/course')]
 final class CommentaireController extends AbstractController
 {
-    #[Route('/commentaires/{id}', name: 'app_commentaire')]
-    public function index(Course $course ,CommentRepository $repository): Response
-    {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
-        $comments = $repository->findBy(
-            ['courseId' => $course,'isDesabled' => false],
-            ['createdAt' => 'DESC'],
-        );
-        return $this->render('course/course.html.twig', [
-            'comments' => $comments,
+    //enregistrer le commentaire
+    #[Route('/commentaires/form/{id}', name: 'app_commentaire_form', methods: ['POST'])]
+    public function form(
+        Course $course,
+        Request $request,
+        EntityManagerInterface $manager,
+        CommentRepository $commentRepository,
 
+    ): Response {
+        // Vérifier que l'utilisateur est connecté
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        $user = $this->getUser();
+
+        // Vérifier si l'utilisateur a déjà commenté ce cours
+        $existingComment = $commentRepository->findOneBy([
+            'userId' => $user,
+            'courseId' => $course,
         ]);
-    }
 
-    #[Route('/commentaires/form/{id}', name: 'app_commentaire_form')]
-    public function form(Course $course,Request $request,EntityManagerInterface $manager): Response
-    {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        if ($existingComment) {
+            $this->addFlash(
+                'warning',
+                'Vous avez déjà commenté cette formation.'
+            );
 
-        $comment = new comment;
+            return $this->redirectToRoute('app_course', [
+                'slug' => $course->getSlug()
+            ]);
+        }
+        $comment = new Comment();
+
         $form = $this->createForm(CommentType::class, $comment);
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
-            $comment->setCreatedAt(new \DateTimeImmutable())
-                    ->setIsDesabled(false)
-                    ->setUserId($this->getUser())
-                    ->setCourseId($course);
+
+            $comment->setCreatedAt(new \DateTimeImmutable());
+            $comment->setIsDesabled(false);
+            $comment->setUserId($this->getUser());
+            $comment->setCourseId($course);
+
             $manager->persist($comment);
             $manager->flush();
 
+            $this->addFlash('success', 'Commentaire ajouté avec succès !');
         }
 
-        return $this->render('course/course.html.twig', [
-            'form' => $form,
-
+        return $this->redirectToRoute('app_course', [
+            'slug' => $course->getSlug()
         ]);
     }
 }

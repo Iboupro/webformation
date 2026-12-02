@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
-use App\Entity\Course;
+use App\Entity\Comment;
+use App\Form\CommentType;
+use App\Repository\CommentRepository;
 use App\Repository\CourseCategoryRepository;
 use App\Repository\CourseRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,7 +31,10 @@ final class CourseController extends AbstractController
 
             $courses = $courseRepository->findByCategorySlug($slug);
         } else {
-            $courses = $courseRepository->findAll();
+            $courses = $courseRepository->findBy(
+                ['isPublished' => true],
+                ['createdAt' => 'DESC']
+            );
         }
 
         return $this->render('course/courses.html.twig', [
@@ -38,9 +43,33 @@ final class CourseController extends AbstractController
             'currentCategory' => $currentCategory,
         ]);
     }
-   #[Route('/courses/{slug}', name: 'app_course')]
-public function course( CourseRepository $courseRepository,string $slug): Response{
-            $course = $courseRepository->findOneBy(['slug' => $slug]);
-        return $this->render('course/course.html.twig', ['course' => $course]);
-   }
+    #[Route('/courses/{slug}', name: 'app_course')]
+    public function course(
+        CourseRepository $courseRepository,
+        CommentRepository $commentRepository,
+        string $slug
+    ): Response {
+
+        $course = $courseRepository->findOneBy(['slug' => $slug,'isPublished' => true]);
+
+        if (!$course) {
+            throw $this->createNotFoundException('Formation introuvable.');
+        }
+
+        $comments = $commentRepository->findBy(
+            [
+                'courseId' => $course,
+                'isDesabled' => false
+            ],
+            ['createdAt' => 'DESC']
+        );
+       $comment = new Comment;
+        $form = $this->createForm(CommentType::class,$comment );
+
+        return $this->render('course/course.html.twig', [
+            'course' => $course,
+            'comments' => $comments,
+            'form' => $form,
+        ]);
+    }
 }

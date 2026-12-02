@@ -28,7 +28,7 @@ class AdminCourseController extends AbstractController
 
         return $this->render('admin/course/courses.html.twig', ['pagination' => $pagination]);
     }
-
+//   Ajouter ou modifier un cours
     #[Route('/admin/course/new', name: 'admin_course_new')]
     #[Route('/admin/course/edit/{id}', name: 'admin_course_edit', requirements: ['id' => '\d+'])]
     public function form(Request $request, EntityManagerInterface $em, SluggerInterface $slugger, ?Course $course = null): Response {
@@ -45,6 +45,7 @@ class AdminCourseController extends AbstractController
 
             if ($isNew) {
                 $course->setCreatedAt(new \DateTimeImmutable());
+                $course->setImage('default.png');
                 $course->setUser($this->getUser());
             }
 
@@ -65,8 +66,8 @@ class AdminCourseController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-
-    #[Route('/{id}/toggle', name: 'admin_course_toggle', methods: ['POST'])]
+    //Masquer ou Afficher un cours
+    #[Route('/{id}/toggle', name: 'admin_course_toggle')]
     public function toggle(Request $request, Course $course, EntityManagerInterface $em): Response
     {
         if ($this->isCsrfTokenValid('toggle' . $course->getId(), $request->request->get('_token'))) {
@@ -77,7 +78,7 @@ class AdminCourseController extends AbstractController
 
         return $this->redirectToRoute('admin_course_index');
     }
-
+    //Supprimer un cours
     #[Route('admin/course/delete/{id}', name: 'admin_course_delete')]
     public function delete(Request $request, Course $course, EntityManagerInterface $em): Response
     {

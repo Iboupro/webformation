@@ -27,6 +27,7 @@ class ActualiteFixtures extends Fixture implements DependentFixtureInterface
             $actualite = new Actualite();
             $actualite->setName($faker->words(rand(1, 3), true))
                       ->setCreatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-30 days', 'now')))
+                      ->setUpdateAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-30 days', 'now')))
                       ->setContent($faker->realText(rand(100, 200)))
                       ->setSlug($this->slugger->slug($actualite->getName(). '-' . $i))
                       ->setUser($faker->randomElement($user))

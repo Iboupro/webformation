@@ -27,7 +27,9 @@ class CourseRepository extends ServiceEntityRepository
             ->innerJoin('c.categoryId', 'cat')
             ->addSelect('cat')
             ->andWhere('cat.slug = :slug')
+            ->andWhere('c.isPublished = :isPublished')
             ->setParameter('slug', $slug)
+            ->setParameter('isPublished', true)
             ->orderBy('c.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
