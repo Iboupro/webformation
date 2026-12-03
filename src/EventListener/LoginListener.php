@@ -5,7 +5,7 @@ namespace App\EventListener;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
-
+//mettre à jour la derniere connexion
 #[AsEventListener(event: LoginSuccessEvent::class, method: 'onLoginSuccess')]
 class LoginListener
 {
